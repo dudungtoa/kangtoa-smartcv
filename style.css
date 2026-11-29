@@ -1,0 +1,653 @@
+/* ═══════════════════════════════════════════════════════════
+   DudungToa SmartCV — style.css
+   Custom styles complementing Tailwind CSS utility classes.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Base Reset & Tokens ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy:        #0F172A;
+  --navy-700:    #1E293B;
+  --navy-600:    #334155;
+  --royal:       #2563EB;
+  --royal-light: #3B82F6;
+  --royal-dark:  #1D4ED8;
+  --white:       #FFFFFF;
+  --slate-50:    #F8FAFC;
+  --slate-100:   #F1F5F9;
+  --slate-200:   #E2E8F0;
+  --slate-400:   #94A3B8;
+  --slate-500:   #64748B;
+  --slate-600:   #475569;
+  --slate-700:   #334155;
+  --cv-accent:   #2563EB;
+  --cv-rule:     #CBD5E1;
+  --cv-muted:    #64748B;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--slate-200); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--slate-400); }
+
+/* ═══════════════════════════════
+   TAB SYSTEM
+═══════════════════════════════ */
+.tab-btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-500);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--royal); }
+.tab-btn.active {
+  color: var(--royal);
+  border-bottom-color: var(--royal);
+  background: white;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: flex; flex-direction: column; }
+
+/* ═══════════════════════════════
+   EDITOR CARDS & FIELDS
+═══════════════════════════════ */
+.editor-card {
+  background: white;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.editor-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-600);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--navy);
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.field-input:focus {
+  border-color: var(--royal-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  background: white;
+}
+.field-input::placeholder { color: var(--slate-400); }
+
+.btn-add {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--royal);
+  background: var(--slate-50);
+  border: 1px dashed var(--royal-light);
+  border-radius: 7px;
+  padding: 7px 12px;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-add:hover { background: rgba(37, 99, 235, 0.06); }
+
+/* ═══════════════════════════════
+   DYNAMIC LIST ITEMS (Education, Projects, etc.)
+═══════════════════════════════ */
+.list-item-card {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 12px;
+  position: relative;
+}
+.list-item-card .remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  background: #FEE2E2;
+  color: #DC2626;
+  border: none;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.list-item-card .remove-btn:hover { background: #FECACA; }
+
+.item-field-row {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.item-field-row:last-child { margin-bottom: 0; }
+.item-field-row.cols-2 { grid-template-columns: 1fr 1fr; }
+
+/* ═══════════════════════════════
+   TOGGLE SWITCHES
+═══════════════════════════════ */
+.toggle-wrapper,
+.section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  background: var(--slate-200);
+  border-radius: 999px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+/* When checkbox (sibling of toggle-track) is checked */
+input[type="checkbox"]:checked + .toggle-track,
+input[type="checkbox"]:checked ~ .toggle-track {
+  background: var(--royal);
+}
+input[type="checkbox"]:checked + .toggle-track::after,
+input[type="checkbox"]:checked ~ .toggle-track::after {
+  transform: translateX(16px);
+}
+
+.toggle-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+/* ═══════════════════════════════
+   AI TOOL STYLES
+═══════════════════════════════ */
+.tailoring-mode-btn {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 4px;
+  border-radius: 7px;
+  border: 1.5px solid var(--slate-200);
+  background: var(--slate-50);
+  color: var(--slate-600);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tailoring-mode-btn:hover { border-color: var(--royal-light); color: var(--royal); }
+.tailoring-mode-btn.active {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: white;
+}
+
+.ai-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: white;
+  border: 1px solid var(--slate-200);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+.ai-bullet-category {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.cat-finance   { background: #DCFCE7; color: #15803D; }
+.cat-leadership{ background: #EDE9FE; color: #6D28D9; }
+.cat-technical { background: #DBEAFE; color: #1D4ED8; }
+.cat-creative  { background: #FEF9C3; color: #A16207; }
+.cat-social    { background: #FCE7F3; color: #9D174D; }
+.cat-academic  { background: #E0F2FE; color: #0369A1; }
+.cat-other     { background: #F1F5F9; color: #475569; }
+
+.ai-bullet-text {
+  font-size: 12px;
+  color: var(--navy);
+  line-height: 1.5;
+  flex: 1;
+}
+.ai-bullet-add-btn {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--royal);
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.ai-bullet-add-btn:hover { background: rgba(37,99,235,0.08); }
+
+/* ═══════════════════════════════
+   INSIGHTS — Fill Bars
+═══════════════════════════════ */
+.fill-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fill-bar-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-600);
+  width: 100px;
+  flex-shrink: 0;
+  text-transform: capitalize;
+}
+.fill-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--slate-100);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.fill-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--royal);
+  transition: width 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.fill-bar-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-500);
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════
+   SMALL BUTTONS
+═══════════════════════════════ */
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+.btn-sm:active { opacity: 0.85; }
+
+/* ═══════════════════════════════
+   CV DOCUMENT — A4 Paper Styles
+   (also apply in print/export)
+═══════════════════════════════ */
+.cv-a4 {
+  /* A4 proportions at 96dpi screen: 794 x 1123 px */
+  width: 794px;
+  min-height: 1123px;
+  background: white;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #1E293B;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── CV Header ── */
+.cv-header {
+  background: var(--navy);
+  color: white;
+  padding: 28px 32px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.cv-header-left { flex: 1; min-width: 0; }
+.cv-name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+.cv-title-role {
+  font-size: 12px;
+  font-weight: 500;
+  color: #93C5FD;
+  letter-spacing: 0.03em;
+}
+.cv-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.cv-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #CBD5E1;
+}
+.cv-contact-item svg { flex-shrink: 0; }
+.cv-contact-item.hidden { display: none !important; }
+
+/* ── CV Body ── */
+.cv-body {
+  padding: 20px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── CV Section ── */
+.cv-section {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--cv-rule);
+}
+.cv-section:last-child { border-bottom: none; margin-bottom: 0; }
+.cv-section.cv-hidden { display: none !important; }
+
+.cv-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--royal);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--royal);
+  display: inline-block;
+}
+
+/* ── CV Paragraph ── */
+.cv-paragraph {
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* ── CV Education / Org / Achievement Item ── */
+.cv-item {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cv-item:last-child { margin-bottom: 0; }
+.cv-item-left { flex: 1; min-width: 0; }
+.cv-item-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.3;
+}
+.cv-item-subtitle {
+  font-size: 11px;
+  color: var(--cv-muted);
+  font-style: italic;
+}
+.cv-item-date {
+  font-size: 10px;
+  color: var(--cv-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.cv-bullet-list {
+  margin-top: 4px;
+  padding-left: 0;
+  list-style: none;
+}
+.cv-bullet-list li {
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.55;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 2px;
+}
+.cv-bullet-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--royal);
+  font-size: 9px;
+  top: 2px;
+}
+
+/* ── CV Skills Grid ── */
+.cv-skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cv-skills-category-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 5px;
+}
+.cv-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.cv-skill-tag {
+  font-size: 10px;
+  font-weight: 500;
+  background: #EFF6FF;
+  color: var(--royal);
+  border: 1px solid #BFDBFE;
+  border-radius: 999px;
+  padding: 2px 8px;
+  line-height: 1.4;
+}
+
+/* ── CV Footer ── */
+.cv-footer {
+  text-align: center;
+  padding: 10px 32px;
+  font-size: 9px;
+  color: var(--slate-400);
+  border-top: 1px solid var(--slate-200);
+  letter-spacing: 0.03em;
+}
+
+/* ═══════════════════════════════
+   PREVIEW MODE (Public, no editor)
+═══════════════════════════════ */
+body.preview-mode #editor-panel { display: none; }
+body.preview-mode #preview-controls { display: none; }
+body.preview-mode #preview-panel {
+  align-items: center;
+  background: #E2E8F0;
+}
+body.preview-mode #cv-document {
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════
+   PRINT / EXPORT MEDIA
+═══════════════════════════════ */
+@media print {
+  body { background: white; }
+  #app-header, #editor-panel, #preview-controls { display: none !important; }
+  #preview-panel {
+    background: white;
+    padding: 0;
+    overflow: visible;
+  }
+  #cv-document {
+    box-shadow: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    page-break-inside: avoid;
+  }
+  .cv-section { page-break-inside: avoid; }
+}
+
+/* ═══════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════ */
+#toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media (max-width: 1024px) {
+  .cv-a4 {
+    transform-origin: top center;
+    /* Scale down for smaller screens — JS handles dynamic scaling */
+  }
+  #preview-panel { padding: 16px 8px; }
+}
+@media (max-width: 640px) {
+  .cv-header { flex-direction: column; gap: 12px; }
+  .cv-contact { align-items: flex-start; }
+  .cv-skills-grid { grid-template-columns: 1fr; }
+  .item-field-row.cols-2 { grid-template-columns: 1fr; }
+  .tailoring-mode-btn { font-size: 11px; padding: 6px 2px; }
+}
+
+/* ═══════════════════════════════
+   EXPORT CAPTURE HELPERS
+   Applied to cv-document during export
+═══════════════════════════════ */
+.exporting-cv {
+  /* Reset any browser-side scale transform for clean pixel capture */
+  transform: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* ═══════════════════════════════
+   LANGUAGE SETTINGS MODAL
+═══════════════════════════════ */
+#lang-modal-backdrop {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+#lang-modal-backdrop.modal-open {
+  display: flex;
+}
+
+#lang-modal {
+  animation: modalSlideIn 0.22s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+}
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: scale(0.93) translateY(-12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* KangToa greeting banner */
+#kangtoa-greeting {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+/* Language preset buttons */
+.lang-preset-btn {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--slate-200);
+  background: var(--slate-50);
+  color: var(--slate-700);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  line-height: 1.4;
+}
+.lang-preset-btn:hover {
+  border-color: var(--royal-light);
+  background: rgba(37,99,235,0.05);
+  color: var(--royal);
+}
+.lang-preset-btn:active { opacity: 0.8; }
+
+/* Active language badge in header button */
+#btn-lang-settings .lang-badge {
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--royal);
+  color: white;
+  padding: 1px 5px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
